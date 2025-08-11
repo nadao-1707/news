@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:news/models/category_model.dart';
 import 'package:news/pages/home_page.dart';
+import 'package:news/pages/news_page.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String routeName = "home_screen";
-  HomeScreen({super.key});
-
-  
+  const HomeScreen({super.key});  
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +27,7 @@ class HomeScreen extends StatelessWidget {
       ),
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 16),
-        child: HomePage(),
+        child: NewsPage()
       )
     );
   }
