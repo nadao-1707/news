@@ -9,13 +9,13 @@ class BaseViewModel<T extends BaseConnector> extends ChangeNotifier {
 abstract class BaseView<ST extends StatefulWidget, T extends BaseViewModel>
     extends State<ST>
     implements BaseConnector {
-  late T viewModel;
+  late T vm;
 
   T initViewModel();
 
   @override
   void initState() {
     super.initState();
-    viewModel=initViewModel();
+    vm=initViewModel();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:news/api/cache_helper.dart';
 import 'package:news/api/end_points.dart';
 import 'package:news/api/home_repo.dart';
 import 'package:news/models/article_model.dart';
@@ -22,17 +23,17 @@ class RemoteRepo extends HomeRepo {
   
 }
 
-class localRepo extends HomeRepo {
+class LocalRepo extends HomeRepo {
+  CacheHelper cacheHelper=CacheHelper();
+
   @override
-  getNews(String source) {
-    // TODO: implement getNews
-    throw UnimplementedError();
+  Future<ArticleResponse> getNews(String source) async {
+    return await cacheHelper.getNews(source);
   }
 
   @override
-  getSources(String category) {
-    // TODO: implement getSources
-    throw UnimplementedError();
+  Future<SourceResponse> getSources(String category) async {
+    return await cacheHelper.getSources(category);
   }
   
 }

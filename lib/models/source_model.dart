@@ -1,11 +1,15 @@
-class SourceResponse {
-  final String status;
-  final List<Source> sources;
+import 'package:hive_flutter/hive_flutter.dart';
 
-  SourceResponse({
-    required this.status,
-    required this.sources,
-  });
+part 'source_model.g.dart';
+
+@HiveType(typeId: 2)
+class SourceResponse {
+  @HiveField(0)
+  String? status;
+  @HiveField(1)
+  List<Source>? sources;
+
+  SourceResponse({this.status, this.sources});
 
   factory SourceResponse.fromJson(Map<String, dynamic> json) {
     return SourceResponse(
@@ -17,13 +21,21 @@ class SourceResponse {
   }
 }
 
+@HiveType(typeId: 3)
 class Source {
+  @HiveField(0)
   String? id;
+  @HiveField(1)
   String? name;
+  @HiveField(2)
   String? description;
+  @HiveField(3)
   String? url;
+  @HiveField(4)
   String? category;
+  @HiveField(5)
   String? language;
+  @HiveField(6)
   String? country;
 
   Source({

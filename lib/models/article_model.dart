@@ -1,14 +1,21 @@
 import 'package:news/models/source_model.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
+part 'article_model.g.dart';
+
+@HiveType(typeId: 0)
 class ArticleResponse {
-  final String status;
-  final int totalResults;
-  final List<Article> articles;
+  @HiveField(0)
+  String? status;
+  @HiveField(1)
+  int? totalResults;
+  @HiveField(2)
+  List<Article>? articles;
 
   ArticleResponse({
-    required this.status,
-    required this.totalResults,
-    required this.articles,
+    this.status,
+    this.totalResults,
+    this.articles,
   });
 
   factory ArticleResponse.fromJson(Map<String, dynamic> json) {
@@ -23,14 +30,23 @@ class ArticleResponse {
   }
 }
 
+@HiveType(typeId: 1)
 class Article {
+  @HiveField(0)
   final Source source;
+  @HiveField(1)
   final String? author;
+  @HiveField(2)
   final String title;
+  @HiveField(3)
   final String description;
+  @HiveField(4)
   final String url;
+  @HiveField(5)
   final String urlToImage;
+  @HiveField(6)
   final DateTime publishedAt;
+  @HiveField(7)
   final String content;
 
   Article({
@@ -56,5 +72,4 @@ class Article {
       content: json['content'] ?? '',
     );
   }
-
 }

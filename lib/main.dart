@@ -1,13 +1,21 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:news/core/theme_provider.dart';
 import 'package:news/core/themeing.dart';
 import 'package:news/home_screen.dart';
+import 'package:news/models/article_model.dart';
+import 'package:news/models/source_model.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(SourceResponseAdapter());
+  Hive.registerAdapter(SourceAdapter());
+  Hive.registerAdapter(ArticleResponseAdapter());
+  Hive.registerAdapter(ArticleAdapter());
   await EasyLocalization.ensureInitialized();
   runApp(
     EasyLocalization(
