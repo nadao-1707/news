@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:news/models/category_model.dart';
 
 class HomePage extends StatelessWidget {
-  HomePage({super.key});
+  Function setCategory;
+  HomePage({super.key, required this.setCategory});
 
   List<CategoryModel> categories = [
     CategoryModel(image: "General", category: "general"),
@@ -17,7 +18,7 @@ class HomePage extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) { 
+  Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -47,7 +48,7 @@ class HomePage extends StatelessWidget {
                 child: Stack(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadiusGeometry.circular(24),
+                      borderRadius: BorderRadius.circular(24),
                       child: Image.asset(
                         "assets/images/${categories[index].image}.png",
                       ),
@@ -56,47 +57,48 @@ class HomePage extends StatelessWidget {
                       right: index.isEven ? 16 : null,
                       left: index.isEven ? null : 16,
                       bottom: 16,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadiusGeometry.circular(84),
-                          color: Colors.white.withOpacity(0.5),
-                        ),
-                        height: 54,
-                        width: 170,
-                        child: Row(
-                          children: [
-                            ?index.isOdd
-                                ? CircleAvatar(
-                                    backgroundColor: Colors.white,
-                                    radius: 26,
-                                    child: Icon(
-                                      Icons.arrow_back_ios_new_rounded,
-                                      color: Color(0xff171717),
-                                    ),
-                                  )
-                                : null,
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 14),
-                              child: Text(
-                                "View All",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 24,
-                                  color: Color(0xff171717),
+                      child: GestureDetector(
+                        onTap: () => setCategory(categories[index]),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadiusGeometry.circular(84),
+                            color: Colors.white.withOpacity(0.5),
+                          ),
+                          height: 54,
+                          width: 170,
+                          child: Row(
+                            children: [
+                              if (index.isOdd)
+                                CircleAvatar(
+                                  backgroundColor: Colors.white,
+                                  radius: 26,
+                                  child: Icon(
+                                    Icons.arrow_back_ios_new_rounded,
+                                    color: Color(0xff171717),
+                                  ),
+                                ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 14),
+                                child: Text(
+                                  "View All",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 24,
+                                    color: Color(0xff171717),
+                                  ),
                                 ),
                               ),
-                            ),
-                            ?index.isEven
-                                ? CircleAvatar(
-                                    backgroundColor: Colors.white,
-                                    radius: 26,
-                                    child: Icon(
-                                      Icons.arrow_forward_ios_rounded,
-                                      color: Color(0xff171717),
-                                    ),
-                                  )
-                                : null,
-                          ],
+                              if (index.isEven)
+                                CircleAvatar(
+                                  backgroundColor: Colors.white,
+                                  radius: 26,
+                                  child: Icon(
+                                    Icons.arrow_forward_ios_rounded,
+                                    color: Color(0xff171717),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

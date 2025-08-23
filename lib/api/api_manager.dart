@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:news/api/auth_interceptor.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 class ApiManager {
@@ -7,9 +8,9 @@ class ApiManager {
   ApiManager() {
     dio = Dio();
     dio.options.baseUrl = "https://newsapi.org";
-    dio.interceptors.add(
-      TalkerDioLogger(settings: const TalkerDioLoggerSettings()),
-    );
+    dio.interceptors
+      ..add(TalkerDioLogger(settings: const TalkerDioLoggerSettings()))
+      ..add(AuthInterceptor());
   }
 
   dynamic getData(String endPoint, Map<String, dynamic> params) async {
