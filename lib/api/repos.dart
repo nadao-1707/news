@@ -13,6 +13,14 @@ class RemoteRepo extends HomeRepo {
     return ArticleResponse.fromJson(json);
   }
 
+  Future<ArticleResponse> search(String keyword) async {
+    final json = await apiManager.getData(EndPoints.sources, {
+      "q": keyword,
+      "searchIn": ["title", "description"]
+    });
+    return ArticleResponse.fromJson(json);
+  }
+
   @override
   Future<SourceResponse> getSources(String category) async {
     final json = await apiManager.getData(EndPoints.sources, {
@@ -20,11 +28,10 @@ class RemoteRepo extends HomeRepo {
     });
     return SourceResponse.fromJson(json);
   }
-  
 }
 
 class LocalRepo extends HomeRepo {
-  CacheHelper cacheHelper=CacheHelper();
+  CacheHelper cacheHelper = CacheHelper();
 
   @override
   Future<ArticleResponse> getNews(String source) async {
@@ -35,5 +42,4 @@ class LocalRepo extends HomeRepo {
   Future<SourceResponse> getSources(String category) async {
     return await cacheHelper.getSources(category);
   }
-  
 }

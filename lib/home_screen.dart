@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news/articles_search.dart';
 import 'package:news/core/theme_provider.dart';
 import 'package:news/models/category_model.dart';
 import 'package:news/pages/home_page.dart';
@@ -236,7 +237,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         centerTitle: true,
-        actions: [Icon(Icons.search, color: Color(0xff171717))],
+        actions: [
+          IconButton(
+            icon: Icon(Icons.search, color: Color(0xff171717)),
+            onPressed: () {
+              Navigator.pushNamed(context, ArticlesSearch.routeName);
+            },
+          )
+        ],
         actionsPadding: EdgeInsets.symmetric(horizontal: 24),
       ),
       body: Container(
